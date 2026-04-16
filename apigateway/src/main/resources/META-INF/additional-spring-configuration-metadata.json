@@ -1,0 +1,12 @@
+{"properties": [
+  {
+    "name": "cloud.gateway.discovery.locator.enabled",
+    "type": "java.lang.String",
+    "description": "A description for 'cloud.gateway.discovery.locator.enabled'"
+  },
+  {
+    "name": "cloud.gateway.routes",
+    "type": "java.lang.String",
+    "description": "A description for 'cloud.gateway.routes'"
+  }
+]}

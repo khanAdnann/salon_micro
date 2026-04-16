@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: payment
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/payment_db?createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: 8085
+
+razorpay:
+  api:
+    key: "your razorpay api key"
+    secret: "your razorpay api secret"
+
+stripe:
+  api:
+    key: "your razorpay api key"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+        
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: "http://localhost:8070/eureka/" 

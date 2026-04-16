@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: apigateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: BOOKING-SERVICE
+          uri: lb://BOOKING-SERVICE
+          predicates:
+            - Path=/api/bookings/**
+
+        - id: CATOGORYSERVICE
+          uri: lb://CATOGORYSERVICE
+          predicates:
+            - Path=/api/catogory/**,/api/catogories/salon-owners/**
+
+        - id: PAYMENT-SERVICE
+          uri: lb://PAYMENT
+          predicates:
+            - Path=/api/payment/**
+
+        - id: SALON-SERVICE
+          uri: lb://SALONSERVICE
+          predicates:
+            - Path=/api/salons/**
+
+        - id: SALON-SERVICE-OFFERING
+          uri: lb://SALONSERVICEOFFERING
+          predicates:
+            - Path=/api/service-offering/**
+
+        - id: USERSERVICE
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/api/users/**
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8070/eureka/
+
+server:
+  port: 8088
